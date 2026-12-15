@@ -25,6 +25,8 @@ if(/আজ কত তারিখ|তারিখ কত|date/.test(s)){say('আ
 if(/নোট লেখো|নোট করো|মনে রাখো/.test(s)){let v=t.replace(/.*?(নোট লেখো|নোট করো|মনে রাখো)/i,'').trim();if(v){saveNote(v)}else{say('নোটের কথাটি বলো।')}return}
 if(/আমার নোট|নোট দেখাও/.test(s)){renderNotes();say('তোমার নোট নিচে দেখানো হয়েছে।');return}
 if(/youtube|ইউটিউব/.test(s)){say('YouTube খুলছি।');go('https://www.youtube.com/');return}
+const wa=t.match(/(?:whatsapp|হোয়াটসঅ্যাপ|হোয়াটসঅ্যাপ).*?(?:কে|নম্বর|number)?\\s*(\\+?[0-9০-৯][0-9০-৯ -]{7,}).*?(?:মেসেজ|message|লিখে পাঠাও|পাঠাও)\\s*[:：-]?\\s*(.*)/i);
+if(wa){const n=bn(wa[1]).replace(/[^0-9]/g,'');const msg=wa[2].trim();if(!msg){say('কী মেসেজ পাঠাবে সেটি বলো।');return}say('WhatsApp-এ মেসেজটি প্রস্তুত করছি। পাঠানোর আগে দেখে Send চাপবে।');go('https://wa.me/'+n+'?text='+encodeURIComponent(msg));return}
 if(/whatsapp|হোয়াটসঅ্যাপ|হোয়াটসঅ্যাপ/.test(s)){say('WhatsApp খুলছি।');go('whatsapp://');return}
 if(/gmail|জিমেইল|ইমেইল/.test(s)){say('Gmail খুলছি।');go('https://mail.google.com/');return}
 if(/facebook|ফেসবুক/.test(s)){say('Facebook খুলছি।');go('https://www.facebook.com/');return}
@@ -34,6 +36,9 @@ if(/drive|ড্রাইভ/.test(s)){say('Google Drive খুলছি।');go
 if(/অনুবাদ|translate/.test(s)){say('Google Translate খুলছি।');go('https://translate.google.com/');return}
 if(/map|ম্যাপ|লোকেশন/.test(s)){let q=t.replace(/.*?(maps|map|ম্যাপ|লোকেশন)(এ|এতে)?/i,'').replace(/খোঁজো|দেখাও|খুলে দাও/g,'').trim();say('Google Maps খুলছি।');go('https://www.google.com/maps/search/'+encodeURIComponent(q||''));return}
 let c=s.match(/(?:call|কল|ফোন করো|ফোন দাও).*?(\+?[0-9০-৯][0-9০-৯ -]{7,})/i)||s.match(/(\+?[0-9০-৯][0-9০-৯ -]{7,}).*(?:call|কল)/i);if(c){let n=bn(c[1]).replace(/[ -]/g,'');say('ডায়ালার খুলছি। নম্বরটি যাচাই করে কল করো।');go('tel:'+n);return}
+const sm=t.match(/(?:sms|এসএমএস|মেসেজ).*?(\\+?[0-9০-৯][0-9০-৯ -]{7,}).*?(?:লিখে পাঠাও|পাঠাও|message|মেসেজ)\\s*[:：-]?\\s*(.*)/i);
+if(sm){const n=bn(sm[1]).replace(/[^0-9+]/g,'');const body=sm[2].trim();say('SMS লেখার স্ক্রিন খুলছি। পাঠানোর আগে নম্বর ও মেসেজ যাচাই করো।');go('sms:'+n+(body?'?body='+encodeURIComponent(body):''));return}
+if(/ইমেইল লিখে|email compose|ইমেইল পাঠাও/.test(s)){const body=t.replace(/.*?(ইমেইল লিখে|email compose|ইমেইল পাঠাও)/i,'').trim();say('ইমেইল লেখার অ্যাপ খুলছি।');go('mailto:?body='+encodeURIComponent(body));return}
 if(/sms|মেসেজ|এসএমএস/.test(s)){say('মেসেজ অ্যাপ খুলছি।');go('sms:');return}
 let rem=t.match(/(\d+)\s*(মিনিট|min)/i);if(rem&&/মনে করিয়ে|রিমাইন্ড|remind/.test(s)){let m=Number(rem[1]);say(m+' মিনিট পরে মনে করিয়ে দেব। পেজ খোলা রাখবে।');setTimeout(()=>{say('তোমার রিমাইন্ডার: '+t)},m*60000);return}
 if(/আমার অবস্থান|where am i|current location/.test(s)){if(!navigator.geolocation){say('এই ব্রাউজারে লোকেশন সুবিধা নেই।');return}say('লোকেশন অনুমতি চাইছি।');navigator.geolocation.getCurrentPosition(p=>go('https://www.google.com/maps?q='+p.coords.latitude+','+p.coords.longitude),()=>say('লোকেশন অনুমতি পাওয়া যায়নি। ফোনের Chrome location permission চালু করো।'));return}
