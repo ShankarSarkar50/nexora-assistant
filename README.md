@@ -1,20 +1,30 @@
-# NEXORA AI
+# Personal Voice Assistant — Free PWA
 
-Mobile-first personal workspace starter.
+This repository contains a voice-first installable web app for Android using GitHub Pages.
 
-## Included
-- Bengali-friendly dashboard
-- Notes with search and edit
-- Tasks with priority and completion
-- Income/expense tracker
-- JSON backup and restore
-- PWA manifest and offline shell cache
+## Install on Android
+1. Open the published GitHub Pages URL in Google Chrome.
+2. Tap Chrome menu (three dots) > Install app or Add to Home screen.
+3. Confirm. Launch it from the new home-screen icon.
 
-## Publish free with GitHub Pages
-1. Open repository Settings → Pages.
-2. Under Build and deployment choose Deploy from a branch.
-3. Select branch main and folder /(root), then Save.
-4. Wait for the published URL shown on the Pages screen.
+## First version
+- Bengali voice input using browser SpeechRecognition where supported.
+- Spoken responses using browser Text-to-Speech where available.
+- Opens YouTube, WhatsApp, Gmail, Maps and Calendar.
+- Google web search.
+- Starts phone dialer and SMS composer using Android links.
+- App shell can cache for offline loading.
 
-## Data and privacy
-This starter stores notes, tasks and transactions in the browser's LocalStorage. Data does not sync between devices and is not uploaded to a server. Export a JSON backup regularly. This version has no cloud accounts, server authentication or AI API.
+## Important limits
+- No paid account, API key or subscription is needed for this first version.
+- Speech recognition may use the browser's online service and may not work offline.
+- This is not yet a general-purpose AI reasoning agent; it executes a small set of explicit commands.
+- A webpage cannot freely control every Android app, read all notifications, or listen in the background. Those require native Android capabilities and explicit permissions.
+- Never put private API keys in this public repository.
+
+## Hosting
+Enable GitHub Pages:
+Repository Settings > Pages > Build and deployment > Deploy from a branch > main > /(root) > Save.
+
+Expected URL:
+https://shankarsarkar50.github.io/nexora-assistant/
