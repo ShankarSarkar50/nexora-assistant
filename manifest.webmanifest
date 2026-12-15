@@ -1,1 +1,1 @@
-{"name":"NEXORA AI","short_name":"NEXORA","start_url":"./","display":"standalone","background_color":"#0b1020","theme_color":"#111827","description":"Personal notes, tasks and finance workspace"}
+{"id":"./","name":"Personal Voice Assistant","short_name":"Voice Agent","description":"Free installable voice-first personal assistant for Android","lang":"bn","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0b1220","theme_color":"#101827","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
